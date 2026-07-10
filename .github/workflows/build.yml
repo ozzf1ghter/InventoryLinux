@@ -1,0 +1,60 @@
+# Сборка InventoryLinux.exe на GitHub Actions.
+# Запускается на каждый push в main и вручную (кнопка Run workflow).
+# Job "sign" (подпись через SignPath) закомментирован - раскомментировать после одобрения
+# заявки в SignPath Foundation, см. ИНСТРУКЦИЯ-GitHub-SignPath.md (файл не публикуется).
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Сборка тем же Build-Exe.ps1, что и локально, в Windows PowerShell 5.x-совместимом
+      # режиме (shell: powershell = Windows PowerShell, не pwsh) - максимально близко к
+      # окружению разработчика.
+      - name: Build InventoryLinux.exe
+        shell: powershell
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          powershell -ExecutionPolicy Bypass -File .\Build-Exe.ps1
+          if (-not (Test-Path .\InventoryLinux.exe)) { throw "InventoryLinux.exe не собрался" }
+
+      - name: Upload unsigned artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: InventoryLinux-unsigned
+          path: InventoryLinux.exe
+
+  # ----- Подпись через SignPath: раскомментировать ПОСЛЕ онбординга в SignPath Foundation -----
+  # Понадобится: organization-id и project/policy slugs из кабинета SignPath, плюс секрет
+  # SIGNPATH_API_TOKEN в Settings -> Secrets and variables -> Actions этого репозитория.
+  #
+  # sign:
+  #   needs: build
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Submit signing request to SignPath
+  #       uses: signpath/github-action-submit-signing-request@v1.2
+  #       with:
+  #         api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+  #         organization-id: 'ЗАМЕНИТЬ-НА-organization-id'
+  #         project-slug: 'InventoryLinux'
+  #         signing-policy-slug: 'release-signing'
+  #         github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+  #         wait-for-completion: true
+  #         output-artifact-directory: signed
+  #     - name: Upload signed artifact
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: InventoryLinux-signed
+  #         path: signed/InventoryLinux.exe

@@ -1,0 +1,8 @@
+# Артефакты сборки - в репозитории только исходники, exe собирается из них
+InventoryLinux.exe
+build.log
+
+# Локальное/служебное - не для публикации
+_to_delete/
+TZ-InventoryLinux.md
+ИНСТРУКЦИЯ-GitHub-SignPath.md
