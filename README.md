@@ -59,6 +59,18 @@ powershell -ExecutionPolicy Bypass -File .\Inventory-Gui.ps1
 | `Build-Exe.ps1` | Сборка обоих скриптов в один `InventoryLinux.exe` |
 | `README.txt` | Инструкция пользователя, прикладывается к exe |
 
+## Обратная связь
+
+Ошибки, идеи и пожелания - через [Issues](https://github.com/ozzf1ghter/InventoryLinux/issues) репозитория. По возможности прикладывайте версию ОС, дистрибутив целевых серверов и текст из лога программы.
+
+## Поддержать проект
+
+Проект развивается в свободное время. Если он оказался полезен, поддержать можно переводом на ЮMoney:
+
+[yoomoney.ru/to/4100110210023035](https://yoomoney.ru/to/4100110210023035)
+
+Это никак не влияет на доступность и функциональность программы - она была и остаётся бесплатной под лицензией MIT.
+
 ## Подпись кода
 
 This project uses free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).

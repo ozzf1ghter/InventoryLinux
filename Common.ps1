@@ -554,7 +554,7 @@ function New-InventoryScanJob {
             } else {
                 # $pkgs - List, а не "массив += элемент": пакетов на хосте тысячи, += пересоздаёт
                 # весь массив на каждый пакет (O(n^2)) - лишние секунды на КАЖДЫЙ сканируемый хост
-                # внутри воркера (та же болезнь, что уже чинили в таймере GUI у $tag.Results).
+                # внутри воркера (та же квадратичная деградация, что устранена в таймере GUI у $tag.Results).
                 $hostName=''; $os=''; $osId=''; $mgr=''
                 $pkgs = New-Object 'System.Collections.Generic.List[object]'
                 foreach ($ln in $outLines) {
