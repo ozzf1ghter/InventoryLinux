@@ -59,6 +59,12 @@ powershell -ExecutionPolicy Bypass -File .\Inventory-Gui.ps1
 | `Build-Exe.ps1` | Сборка обоих скриптов в один `InventoryLinux.exe` |
 | `README.txt` | Инструкция пользователя, прикладывается к exe |
 
+## Подпись кода
+
+This project uses free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Готовый `InventoryLinux.exe` публикуется в разделе [Releases](https://github.com/ozzf1ghter/InventoryLinux/releases).
+
 ## Лицензия
 
 [MIT](LICENSE)
